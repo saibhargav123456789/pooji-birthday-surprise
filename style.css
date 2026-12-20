@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--ink:#543c50;--pink:#e98eb3;--deep:#9a5c83;--cream:#fffafc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#f8e9f0 url('assets/pooji-background.webp') center top/100% auto repeat-y fixed;min-height:100vh}
+.bg-wash{position:fixed;inset:0;background:rgba(255,247,251,.43);pointer-events:none;z-index:-1}
+.topbar{position:absolute;top:0;left:0;width:100%;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;color:#69485f;font-size:13px;letter-spacing:.04em}
+.brand{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:inherit;text-decoration:none}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:100px 20px 70px;position:relative}
+.hero-card,.section-card{background:rgba(255,250,253,.88);border:1px solid rgba(255,255,255,.9);box-shadow:0 22px 70px rgba(105,57,87,.16);backdrop-filter:blur(12px);border-radius:30px}
+.hero-card{text-align:center;max-width:700px;width:100%;padding:65px 42px}
+.eyebrow{font-size:10px;letter-spacing:.24em;font-weight:700;color:#b16c91}
+.sparkle{font-size:23px;color:#d98ab0;margin:22px 0 12px}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.12;margin:0}
+h1{font-size:clamp(44px,8vw,78px);color:#65435d}
+h1 span,.section-heading h2 span{color:#d77fa6}
+.subtitle{max-width:490px;margin:22px auto 30px;line-height:1.8;color:#80647a}
+.primary-btn{border:0;border-radius:999px;background:linear-gradient(135deg,#e99abd,#c77da7);color:white;padding:16px 27px;font:700 14px 'DM Sans';cursor:pointer;box-shadow:0 10px 25px #d88eaf66;transition:.2s}
+.primary-btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px #d88eaf88}
+.primary-btn span{margin-left:10px}.tiny-note{font-size:11px;color:#a58b9c;margin-top:20px}
+.scroll-cue{position:absolute;bottom:24px;font-size:9px;letter-spacing:.22em;color:#815d76}.scroll-cue span{font-size:17px;margin-left:8px}
+.letter-section,.gallery-section{padding:85px 6%;display:flex;justify-content:center}
+.letter-card{max-width:760px;padding:50px 8%;line-height:1.9}
+h2{font-size:clamp(32px,5vw,48px);margin:12px 0 24px}
+.letter-card p:not(.eyebrow){font-size:15px;color:#765b70}
+.signature{margin-top:28px;color:#9a6888;line-height:1.7}.signature strong{font-family:'Playfair Display';font-size:20px;color:#704a68}
+.gallery-section{display:block;max-width:1400px;margin:auto}
+.section-heading{text-align:center;background:rgba(255,250,253,.85);backdrop-filter:blur(10px);border-radius:24px;padding:35px 20px;margin:0 auto 35px;max-width:760px}
+.section-heading p:last-child{color:#80647a;font-size:14px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:18px}
+.photo-card{padding:9px 9px 24px;background:#fffdfd;border-radius:5px;box-shadow:0 8px 24px rgba(79,45,68,.2);transform:rotate(var(--tilt));transition:transform .22s,box-shadow .22s;cursor:pointer}
+.photo-card:hover{transform:rotate(0) translateY(-7px) scale(1.025);box-shadow:0 15px 32px rgba(79,45,68,.27);z-index:2}
+.photo-card img{display:block;width:100%;height:185px;object-fit:cover;background:#f3e4ec}
+.photo-card span{display:block;text-align:center;font-family:'Playfair Display',serif;color:#9a718b;font-size:12px;margin-top:10px}
+footer{text-align:center;padding:35px 15px 50px;color:#805f77;font-size:12px}footer span{padding:0 8px;color:#d17fa6}
+.lightbox{position:fixed;inset:0;background:rgba(31,19,31,.92);display:none;align-items:center;justify-content:center;z-index:10;padding:60px 70px}
+.lightbox.open{display:flex}.lightbox figure{margin:0;text-align:center;max-width:min(85vw,1000px);max-height:85vh}
+.lightbox img{max-width:100%;max-height:78vh;object-fit:contain;border:9px solid white;box-shadow:0 15px 60px #0008}
+.lightbox figcaption{color:#fff;margin-top:12px;font-size:12px;letter-spacing:.1em}
+.close,.nav{position:absolute;border:0;color:white;background:#ffffff24;cursor:pointer;border-radius:50%;display:grid;place-items:center}
+.close{right:25px;top:20px;width:44px;height:44px;font-size:32px}.nav{top:50%;width:48px;height:48px;font-size:38px;transform:translateY(-50%)}.prev{left:18px}.next{right:18px}
+.confetti-piece{position:fixed;top:-20px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(780deg);opacity:.1}}
+@media(max-width:600px){.topbar{padding:18px 5%}.topbar span{font-size:10px}.hero-card{padding:48px 22px}.letter-section,.gallery-section{padding:55px 5%}.letter-card{padding:35px 25px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photo-card img{height:150px}.lightbox{padding:55px 48px}.nav{width:38px;height:38px}.prev{left:5px}.next{right:5px}}
+
+
+/* Pooji's photo-frame wallpaper and birthday interactions */
+body {
+  background-image: linear-gradient(rgba(10,12,24,.28), rgba(10,12,24,.28)), url("assets/pooji-background-new.webp") !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+.gift-intro {
+  position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center;
+  padding: 22px; background: linear-gradient(135deg,rgba(12,15,31,.88),rgba(49,29,62,.78)),url("assets/pooji-background-new.webp") center/cover no-repeat;
+  transition: opacity .65s ease, visibility .65s ease;
+}
+.gift-intro.is-opening { opacity: 0; visibility: hidden; pointer-events: none; }
+.gift-intro-card {
+  width: min(540px,100%); padding: 34px 24px; text-align: center; border-radius: 30px; color: #fff;
+  background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.32);
+  box-shadow: 0 24px 80px rgba(0,0,0,.25); backdrop-filter: blur(14px);
+}
+.gift-kicker { color: #ffd8e9; letter-spacing: .13em; text-transform: uppercase; font-size: .76rem; font-weight: 800; }
+.gift-intro-card h1 { margin: 10px 0; font-size: clamp(2rem,7vw,3.2rem); color: #fff; }
+.gift-subtitle { color: #fceaf3; line-height: 1.6; }
+.gift-box-wrap { position: relative; width: 190px; height: 185px; margin: 28px auto 20px; }
+.gift-glow { position: absolute; width: 180px; height: 100px; left: 5px; bottom: 0; border-radius: 50%; background: #ff9bc8; filter: blur(32px); opacity: .35; }
+.gift-box { position: absolute; width: 145px; height: 105px; left: 23px; bottom: 8px; border-radius: 8px 8px 16px 16px; background: linear-gradient(135deg,#f36a9f,#c93d79); box-shadow: 0 15px 30px rgba(0,0,0,.25); }
+.gift-ribbon-v { position: absolute; left: 59px; top: 0; width: 27px; height: 100%; background: linear-gradient(90deg,#ffe6a7,#fff1c7,#e9b95d); }
+.gift-ribbon-h { position: absolute; left: 0; top: 33px; width: 100%; height: 22px; background: linear-gradient(#ffe6a7,#dba94e); }
+.gift-lid { position: absolute; z-index: 2; width: 165px; height: 35px; left: 13px; bottom: 105px; border-radius: 8px; background: linear-gradient(135deg,#ff9abd,#d94c86); box-shadow: 0 8px 14px rgba(0,0,0,.2); }
+.gift-lid span { position: absolute; left: 69px; top: 0; width: 27px; height: 35px; background: #ffe6a7; }
+.gift-bow { position: absolute; z-index: 3; left: 72px; top: 10px; width: 48px; height: 35px; }
+.gift-bow i,.gift-bow b { position: absolute; width: 28px; height: 22px; border: 7px solid #ffe6a7; border-radius: 80% 80% 20% 80%; }
+.gift-bow i { left: -4px; transform: rotate(25deg); }.gift-bow b { right: -4px; transform: scaleX(-1) rotate(25deg); }
+.gift-open-button,.celebrate-button { border: 0; border-radius: 999px; padding: 15px 27px; color: #6b3154; background: linear-gradient(135deg,#ffe5a8,#ffb8d4); font-weight: 900; letter-spacing: .04em; cursor: pointer; box-shadow: 0 10px 28px rgba(0,0,0,.18); transition: transform .2s ease; }
+.gift-open-button:hover,.celebrate-button:hover { transform: translateY(-3px) scale(1.03); }
+.gift-hint { margin: 16px 0 0; color: #f9d9e9; font-size: .82rem; }
+.celebration-finale { padding: clamp(48px,8vw,100px) 20px; display:flex; justify-content:center; text-align:center; }
+.finale-card { width:min(760px,100%); padding:clamp(28px,5vw,54px); border:1px solid rgba(255,255,255,.7); border-radius:30px; background:rgba(255,255,255,.88); box-shadow:0 18px 60px rgba(0,0,0,.2); backdrop-filter:blur(12px); }
+.finale-eyebrow { color:#b56a91; font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.78rem; }
+.finale-card h2 { color:#653c62; margin:12px 0; font-size:clamp(1.7rem,4vw,2.6rem); }
+.finale-card p { color:#765e72; margin:0 auto 24px; max-width:520px; line-height:1.7; }
+.celebrate-button { color:white; background:linear-gradient(135deg,#e879a8,#a66bc5); }
+.birthday-celebration { position:fixed; inset:0; z-index:99999; display:none; overflow:hidden; align-items:center; justify-content:center; padding:24px; background:radial-gradient(circle at 50% 40%,#fff7fb 0%,#ffe1ef 48%,#d9d8ff 100%); }
+.birthday-celebration.is-active { display:flex; }
+.celebration-message { position:relative; z-index:2; width:min(760px,100%); text-align:center; padding:clamp(28px,6vw,64px) 22px; border-radius:34px; background:rgba(255,255,255,.78); border:1px solid white; box-shadow:0 20px 80px rgba(115,72,120,.18); backdrop-filter:blur(10px); animation:poojiPop .7s ease both; }
+.celebration-crown { font-size:clamp(2.6rem,7vw,4rem); }.celebration-small { color:#a15c86; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+.celebration-message h1 { margin:12px 0; color:#70446f; font-size:clamp(2.2rem,8vw,5rem); line-height:1.08; }.celebration-message h1 span { color:#df659c; }
+.celebration-love { color:#765e72; font-size:clamp(1rem,2.5vw,1.2rem); line-height:1.7; }.celebration-hearts { font-size:1.6rem; margin-top:18px; letter-spacing:.18em; }
+.celebration-close { position:absolute; z-index:4; top:18px; right:22px; width:46px; height:46px; border:0; border-radius:50%; background:white; color:#70446f; font-size:2rem; cursor:pointer; }
+.celebration-rain { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.pooji-falling-decoration { position:absolute; top:-12vh; left:var(--left); font-size:var(--size); animation:poojiFall var(--duration) linear var(--delay) infinite; }
+@keyframes poojiFall { 0%{transform:translate3d(0,-8vh,0) rotate(0);opacity:0} 8%{opacity:1} 100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin));opacity:.9} }
+@keyframes poojiPop { from{opacity:0;transform:translateY(22px) scale(.94)} to{opacity:1;transform:translateY(0) scale(1)} }
+@media(prefers-reduced-motion:reduce){.pooji-falling-decoration,.celebration-message{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+/* Fixed flower shower triggered when Pooji opens her gift */
+.gift-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gift-falling-flower {
+  position: absolute;
+  top: -12vh;
+  left: var(--left);
+  font-size: var(--size);
+  opacity: 0;
+  animation: giftFlowerFall var(--duration) linear var(--delay) forwards;
+  filter: drop-shadow(0 3px 5px rgba(80,30,70,.16));
+}
+@keyframes giftFlowerFall {
+  0% { transform: translate3d(0,-8vh,0) rotate(0deg); opacity: 0; }
+  8% { opacity: 1; }
+  100% { transform: translate3d(var(--drift),115vh,0) rotate(var(--spin)); opacity: .95; }
+}
